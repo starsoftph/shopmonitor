@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Monitor — Free LAN Computer Monitoring & Remote Admin by Starsoft Tech</title>
+  <meta name="description" content="Shop Monitor by Starsoft Tech is a 100% free, zero-paywall, lifetime-free LAN computer monitoring and remote administration desktop app for internet cafes, pisonets, computer shops, and school labs." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#0f172a',
+              950: '#090e1a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Classic Windows utility crisp borders and custom scrollbars for the interactive simulator */
+    .win-window {
+      box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.25);
+    }
+    .win-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      transition: all 0.12s ease;
+    }
+    .win-btn:hover {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border-color: #94a3b8;
+    }
+    .win-btn:active {
+      background: #e2e8f0;
+      transform: translateY(0.5px);
+    }
+    .win-btn-active {
+      background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+      border-color: #3b82f6;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    .win-fieldset {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      position: relative;
+    }
+    .win-legend {
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+    }
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .animate-live-dot {
+      animation: pulse-live 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Top Notification Banner -->
+  <div class="bg-blue-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    <span class="inline-flex items-center gap-1.5">
+      <svg class="w-4 h-4 text-amber-300 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+      </svg>
+      <span><strong>100% Free Forever:</strong> No paywalls, no trial expiry, no per-PC seat limits, and zero subscriptions.</span>
+    </span>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
+          <!-- Classic 4-tile grid + Star sparkle icon -->
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.25"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-base sm:text-lg tracking-tight leading-none">Shop Monitor</span>
+          <span class="text-[11px] text-slate-400 font-medium flex items-center gap-1 mt-0.5">
+            by <span class="text-blue-400 font-semibold">Starsoft Tech</span>
+            <svg class="w-3 h-3 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#simulator" class="hover:text-white transition-colors">Interactive Console</a>
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#comparison" class="hover:text-white transition-colors">Why Free?</a>
+        <a href="#setup" class="hover:text-white transition-colors">LAN Setup</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.mediafire.com/file/dl0l6nvrl63yhlo/ShopMonitorSetup.exe/file" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow-md shadow-blue-600/25 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span>Download Free</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section + Live Interactive Console Simulator -->
+  <section class="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-12 pb-20 sm:pt-16 sm:pb-24 border-b border-slate-800 relative overflow-hidden">
+    <!-- Subtle Background Grid -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_70%,transparent_100%)] opacity-35 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Hero Text Block -->
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 text-xs font-medium text-slate-300 mb-6">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Free Forever • No Expiry
+          </span>
+          <span class="text-slate-600">|</span>
+          <span>Windows 7 / 8 / 10 / 11 (x86 & x64)</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+          Lightweight LAN Monitoring &amp; Remote Admin—<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Zero Paywalls.</span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Built specifically for <strong class="text-white">internet cafes, pisonets, computer shops, and school labs</strong>. View live workstation screens, lock USB drives, block apps &amp; websites, and run remote SYSTEM commands across unlimited PCs without expensive licenses.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="https://www.mediafire.com/file/dl0l6nvrl63yhlo/ShopMonitorSetup.exe/file" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-600/30 transition-all text-sm sm:text-base">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span>Download ShopMonitorSetup.exe</span>
+          </a>
+          <a href="#simulator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold px-6 py-3.5 rounded-xl transition-all text-sm sm:text-base">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span>Try Interactive Console Below</span>
+          </a>
+        </div>
+
+        <!-- Quick Trust Badges -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Unlimited Client PCs
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            100% Offline LAN Ready
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Alternative to Classroom Spy &amp; NetMonitor
+          </span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE ADMIN CONSOLE SIMULATOR (Faithful recreation of user's app screenshots) -->
+      <div id="simulator" class="mt-12 sm:mt-16 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 px-1">
+          <div class="flex items-center gap-2 text-xs font-medium text-blue-300">
+            <span class="px-2 py-0.5 rounded bg-blue-500/20 border border-blue-400/30 text-blue-300 font-semibold">LIVE INTERACTIVE PREVIEW</span>
+            <span>Click tabs, toggle locks, or run a command in the simulated Admin Console</span>
+          </div>
+          <button id="resetSimBtn" type="button" class="text-xs text-slate-400 hover:text-white underline self-start sm:self-auto transition-colors">
+            Reset Demo State
+          </button>
+        </div>
+
+        <!-- Windows App Frame -->
+        <div class="win-window rounded-lg overflow-hidden bg-[#f0f0f0] text-slate-900 border border-slate-400 font-sans">
+          
+          <!-- Windows Title Bar -->
+          <div class="bg-white border-b border-slate-300 px-3 py-1.5 flex items-center justify-between select-none">
+            <div class="flex items-center gap-2">
+              <!-- Mini App Icon matching screenshot -->
+              <svg class="w-4 h-4 text-slate-800" viewBox="0 0 16 16" fill="currentColor">
+                <rect x="1" y="1" width="6" height="6" rx="0.5"/>
+                <rect x="9" y="2" width="5" height="5" rx="0.5"/>
+                <rect x="2" y="9" width="5" height="5" rx="0.5"/>
+                <rect x="9" y="9" width="6" height="6" rx="0.5"/>
+              </svg>
+              <span class="text-xs font-medium text-slate-800">Shop Monitor - Admin Console</span>
+            </div>
+            <!-- Classic Window Controls -->
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-emerald-500/80 inline-flex items-center justify-center text-[9px] text-white font-bold" title="Minimize">−</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-sky-500/80 inline-flex items-center justify-center text-[9px] text-white font-bold" title="Maximize">+</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-rose-500/80 inline-flex items-center justify-center text-[9px] text-white font-bold" title="Close">×</span>
+            </div>
+          </div>
+
+          <!-- Main Split Pane Layout -->
+          <div class="flex flex-col lg:flex-row min-h-[480px]">
+            
+            <!-- Left Sidebar: Connected Computers List -->
+            <aside class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-300 p-2 flex flex-col justify-between shrink-0">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-1.5 py-1 flex items-center justify-between">
+                  <span>Connected Clients (3)</span>
+                  <button id="selectAllBtn" type="button" class="text-blue-600 hover:underline lowercase font-normal">toggle all</button>
+                </div>
+                <ul id="pcSidebarList" class="space-y-1 mt-1 text-xs">
+                  <!-- Populated via JS -->
+                </ul>
+              </div>
+
+              <!-- Live Status Toast inside Sidebar -->
+              <div class="mt-4 pt-2 border-t border-slate-200 text-[11px] text-slate-500">
+                <div class="font-semibold text-slate-700 mb-0.5">Last Action Log:</div>
+                <div id="simActionLog" class="font-mono text-[10px] bg-slate-100 border border-slate-200 rounded p-1.5 text-slate-700 break-words">
+                  Ready. Connected to LAN subnet 192.168.254.x
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Area: Top Toolbar + Tabs + Workspace -->
+            <div class="flex-1 flex flex-col bg-[#f0f0f0]">
+              
+              <!-- Quick Top Toolbar (Matches screenshot 1 & 2) -->
+              <div class="bg-[#f8f9fa] border-b border-slate-300 px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                <button type="button" onclick="simAddComputer()" class="px-2.5 py-1 rounded hover:bg-slate-200/80 text-slate-800 font-medium inline-flex items-center gap-1 transition-colors">
+                  <span>Add Computer</span>
+                  <span class="text-[10px] text-slate-500">▾</span>
+                </button>
+                <span class="text-slate-300">|</span>
+                <button type="button" onclick="simQuickAction('lock')" class="px-2 py-1 rounded hover:bg-slate-200/80 text-slate-800 transition-colors">Lock computer</button>
+                <button type="button" onclick="simQuickAction('usb')" class="px-2 py-1 rounded hover:bg-slate-200/80 text-slate-800 transition-colors">Lock USB drives</button>
+                <button type="button" onclick="simQuickAction('dvd')" class="px-2 py-1 rounded hover:bg-slate-200/80 text-slate-800 transition-colors">Lock DVD/CD-ROM</button>
+                <button type="button" onclick="simQuickAction('print')" class="px-2 py-1 rounded hover:bg-slate-200/80 text-slate-800 transition-colors">Disable Printing</button>
+                <button type="button" onclick="simQuickAction('mute')" class="px-2 py-1 rounded hover:bg-slate-200/80 text-slate-800 transition-colors">Mute</button>
+                <button type="button" onclick="simQuickAction('blank')" class="px-2 py-1 rounded hover:bg-slate-200/80 text-slate-800 transition-colors">Blank Screen</button>
+              </div>
+
+              <!-- Tab Bar -->
+              <div class="px-3 pt-2 border-b border-slate-300 bg-[#f0f0f0] flex items-center gap-1 text-xs">
+                <button id="tabRemoteScreens" type="button" onclick="switchSimTab('screens')" class="px-3.5 py-1.5 rounded-t border border-b-0 border-slate-300 bg-white font-semibold text-slate-900 -mb-px">
+                  Remote Screens
+                </button>
+                <button id="tabToolsRestrictions" type="button" onclick="switchSimTab('tools')" class="px-3.5 py-1.5 rounded-t border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">
+                  Tools &amp; Restrictions
+                </button>
+              </div>
+
+              <!-- TAB 1: REMOTE SCREENS -->
+              <div id="panelRemoteScreens" class="p-4 flex-1 overflow-y-auto">
+                <div id="screenGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                  <!-- Rendered dynamically by JS -->
+                </div>
+              </div>
+
+              <!-- TAB 2: TOOLS & RESTRICTIONS (Matches screenshot 2) -->
+              <div id="panelToolsRestrictions" class="p-3.5 flex-1 overflow-y-auto hidden space-y-3 text-xs">
+                
+                <!-- System Actions Group -->
+                <fieldset class="win-fieldset p-2.5 bg-[#f4f4f5]">
+                  <legend class="win-legend">System actions</legend>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
+                    <button type="button" onclick="simQuickAction('lock')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Lock workstation</button>
+                    <button type="button" onclick="simQuickAction('reboot')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Reboot</button>
+                    <button type="button" onclick="simQuickAction('poweroff')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Power off</button>
+                    <button type="button" onclick="simQuickAction('logoff')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Log off</button>
+                    <button type="button" onclick="simQuickAction('usb_lock')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Lock USB drives</button>
+                    <button type="button" onclick="simQuickAction('usb_unlock')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Unlock USB drives</button>
+                    <button type="button" onclick="simQuickAction('print_enable')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Enable printing</button>
+                    <button type="button" onclick="simQuickAction('mute')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Mute/unmute</button>
+                    <button type="button" onclick="simQuickAction('blank')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Blank screen</button>
+                    <button type="button" onclick="simQuickAction('unblank')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Unblank screen</button>
+                    <button type="button" onclick="simQuickAction('taskmgr_disable')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Disable Task Manager</button>
+                    <button type="button" onclick="simQuickAction('taskmgr_enable')" class="win-btn py-1.5 px-2 rounded text-center text-slate-800">Enable Task Manager</button>
+                  </div>
+
+                  <!-- Block Apps & Block Websites -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                    <div>
+                      <label for="blockAppsInput" class="block text-[11px] font-medium text-slate-700 mb-1">Block apps (one filename per line, e.g. steam.exe):</label>
+                      <div class="flex items-end gap-2">
+                        <textarea id="blockAppsInput" rows="2" class="w-full bg-white border border-slate-300 rounded p-1.5 font-mono text-[11px] focus:outline-none focus:border-blue-500">steam.exe&#10;torrent.exe</textarea>
+                        <button type="button" onclick="simApplyBlocks('apps')" class="win-btn px-3.5 py-1.5 rounded text-slate-800 shrink-0">Apply</button>
+                      </div>
+                    </div>
+                    <div>
+                      <label for="blockSitesInput" class="block text-[11px] font-medium text-slate-700 mb-1">Block websites (one domain per line, e.g. facebook.com):</label>
+                      <div class="flex items-end gap-2">
+                        <textarea id="blockSitesInput" rows="2" class="w-full bg-white border border-slate-300 rounded p-1.5 font-mono text-[11px] focus:outline-none focus:border-blue-500">facebook.com&#10;tiktok.com</textarea>
+                        <button type="button" onclick="simApplyBlocks('sites')" class="win-btn px-3.5 py-1.5 rounded text-slate-800 shrink-0">Apply</button>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Send Keystrokes & Open Website -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <fieldset class="win-fieldset p-2.5 bg-[#f4f4f5]">
+                    <legend class="win-legend">Send keystrokes</legend>
+                    <label for="keystrokeInput" class="block text-[11px] text-slate-700 mb-1">Keystrokes (macros: {ENTER} {ESC} {TAB} {WIN}):</label>
+                    <div class="flex gap-1.5">
+                      <input id="keystrokeInput" type="text" value="{WIN}r notepad{ENTER}" class="w-full bg-white border border-slate-300 rounded px-2 py-1 font-mono text-[11px] focus:outline-none focus:border-blue-500" />
+                      <button type="button" onclick="simSendKeys()" class="win-btn px-3 py-1 rounded text-slate-800 shrink-0">Send</button>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="win-fieldset p-2.5 bg-[#f4f4f5]">
+                    <legend class="win-legend">Open website or document</legend>
+                    <label for="openUrlInput" class="block text-[11px] text-slate-700 mb-1">Full URL or full file path on the remote computer(s):</label>
+                    <div class="flex gap-1.5">
+                      <input id="openUrlInput" type="text" value="https://starsoftph.github.io" class="w-full bg-white border border-slate-300 rounded px-2 py-1 font-mono text-[11px] focus:outline-none focus:border-blue-500" />
+                      <button type="button" onclick="simOpenUrl()" class="win-btn px-3 py-1 rounded text-slate-800 shrink-0">Open</button>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <!-- Start Program & Shell Output -->
+                <fieldset class="win-fieldset p-2.5 bg-[#f4f4f5]">
+                  <legend class="win-legend">Start program</legend>
+                  <label for="cmdInput" class="block text-[11px] text-slate-700 mb-1">Command or program path (with arguments) to run on the remote computer(s):</label>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="cmdInput" type="text" value="ipconfig /flushdns && echo Shop Cache Cleared" class="flex-1 bg-white border border-slate-300 rounded px-2 py-1 font-mono text-[11px] focus:outline-none focus:border-blue-500" />
+                    <div class="flex items-center gap-3 text-[11px] shrink-0">
+                      <label class="inline-flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="runContext" value="user" checked class="accent-blue-600" />
+                        <span>Run as logged-on user</span>
+                      </label>
+                      <label class="inline-flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="runContext" value="SYSTEM" class="accent-blue-600" />
+                        <span class="font-semibold text-slate-900">Run as SYSTEM</span>
+                      </label>
+                      <button type="button" onclick="simRunCommand()" class="win-btn px-3.5 py-1 rounded font-medium text-slate-900">Run</button>
+                    </div>
+                  </div>
+
+                  <!-- Shell Output Box -->
+                  <div class="mt-2.5">
+                    <div class="text-[11px] font-semibold text-slate-700 mb-1">Shell output</div>
+                    <pre id="simShellOutput" class="bg-white border border-slate-300 rounded p-2 font-mono text-[11px] text-slate-800 h-20 overflow-y-auto whitespace-pre-wrap">[READY] Select target PC(s) on the left and click "Run" to test remote execution...</pre>
+                  </div>
+                </fieldset>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Features Grid -->
+  <section id="features" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Everything You Need on One Screen</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Built for Real-World Shops, Pisonets &amp; Classrooms
+        </h2>
+        <p class="mt-3 text-slate-600 text-base sm:text-lg">
+          No bloated cloud dashboards or sluggish web wrappers. Shop Monitor runs natively on Windows for instant LAN response times.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Feature 1 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Live Remote Screen Grid</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Monitor all connected workstations simultaneously in a real-time thumbnail view with hostname, IP address, and live status indicators.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-indigo-600/10 text-indigo-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">One-Click Power &amp; Screen Control</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Instantly Lock workstations, Blank/Unblank screens during lectures or closing hours, Mute audio, Log off, Reboot, or Power off selected PCs.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Hardware &amp; System Locks</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Prevent unauthorized file transfers or tampering by locking USB drives, locking DVD/CD-ROM drives, disabling Printing, and disabling Task Manager.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-rose-600/10 text-rose-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">App &amp; Website Blocker</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Keep bandwidth clean and students focused. Enter executables (<code class="text-xs bg-slate-200/70 px-1 py-0.5 rounded font-mono">steam.exe</code>) or domains (<code class="text-xs bg-slate-200/70 px-1 py-0.5 rounded font-mono">facebook.com</code>) one per line and click Apply.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600/10 text-emerald-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Remote Execution as SYSTEM</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Launch programs or run administrative commands remotely as either the <strong>logged-on user</strong> or <strong>NT AUTHORITY\SYSTEM</strong> with live Shell Output feedback.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="w-11 h-11 rounded-xl bg-cyan-600/10 text-cyan-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Keystroke Macros &amp; URL Push</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Broadcast keystroke sequences (<code class="text-xs bg-slate-200/70 px-1 py-0.5 rounded font-mono">{ENTER} {ESC} {TAB} {WIN}</code>) or open a website URL / local file path across every selected PC simultaneously.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table: Shop Monitor vs Paid Alternatives -->
+  <section id="comparison" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">No Subscriptions. No Seat Taxes.</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Shop Monitor vs. Commercial Tools
+        </h2>
+        <p class="mt-3 text-slate-600 text-base">
+          Why pay hundreds or thousands of dollars per classroom or internet cafe when essential LAN administration should be fast and free?
+        </p>
+      </div>
+
+      <div class="mt-12 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-900 text-white text-sm">
+                <th class="py-4 px-6 font-semibold">Feature / Policy</th>
+                <th class="py-4 px-6 font-bold text-blue-300 bg-blue-950/60 border-x border-slate-800">
+                  Shop Monitor (Starsoft Tech)
+                </th>
+                <th class="py-4 px-6 font-semibold text-slate-300">
+                  Classroom Spy / NetMonitor
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900">License Price</td>
+                <td class="py-4 px-6 font-bold text-emerald-700 bg-blue-50/40 border-x border-slate-200">₱0 / $0 — 100% Free Forever</td>
+                <td class="py-4 px-6 text-slate-600">$200 – $2,999+ USD</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900">Trial Expiry / Nag Screens</td>
+                <td class="py-4 px-6 font-semibold text-emerald-700 bg-blue-50/40 border-x border-slate-200">None (No Expiry)</td>
+                <td class="py-4 px-6 text-slate-600">14–30 Day Trial Watermarks &amp; Locks</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900">Connected Client PC Limit</td>
+                <td class="py-4 px-6 font-semibold text-slate-900 bg-blue-50/40 border-x border-slate-200">Unlimited Workstations</td>
+                <td class="py-4 px-6 text-slate-600">Strict Per-Seat Licensing</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900">Live Screen Thumbnails &amp; Power Control</td>
+                <td class="py-4 px-6 text-emerald-600 font-semibold bg-blue-50/40 border-x border-slate-200">✓ Included</td>
+                <td class="py-4 px-6 text-slate-600">✓ Included</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900">USB, DVD, Print &amp; Task Manager Locks</td>
+                <td class="py-4 px-6 text-emerald-600 font-semibold bg-blue-50/40 border-x border-slate-200">✓ Included</td>
+                <td class="py-4 px-6 text-slate-600">✓ Pro / Enterprise Tiers Only</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900">Remote SYSTEM Shell &amp; Keystroke Macros</td>
+                <td class="py-4 px-6 text-emerald-600 font-semibold bg-blue-50/40 border-x border-slate-200">✓ Built-In</td>
+                <td class="py-4 px-6 text-slate-600">Limited / Separate Add-on</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-slate-900">Works 100% Offline (Local LAN)</td>
+                <td class="py-4 px-6 text-emerald-600 font-semibold bg-blue-50/40 border-x border-slate-200">✓ Zero Internet Required</td>
+                <td class="py-4 px-6 text-slate-600">Often requires online activation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-Step Quick LAN Deployment -->
+  <section id="setup" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Deploy in Under 2 Minutes</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Simple Two-Part LAN Architecture
+        </h2>
+        <p class="mt-3 text-slate-600 text-base">
+          No SQL servers, no Active Directory domain controller needed. Works out of the box on any standard router or switch.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <!-- Step 1 -->
+        <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-4">1</div>
+            <h3 class="text-lg font-bold text-slate-900">Run Admin Console on Server</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Launch <strong>ShopMonitorAdmin.exe</strong> on your cashier counter PC, teacher's desk, or main server workstation.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 text-xs font-mono text-slate-500">
+            Host: CASHIER-PC / TEACHER-DESK
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-4">2</div>
+            <h3 class="text-lg font-bold text-slate-900">Run Client Agent on Shop PCs</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Run the lightweight background agent on your customer or student PCs (supports startup auto-run &amp; SYSTEM service privileges).
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 text-xs font-mono text-slate-500">
+            Clients: PC-01 to PC-50+
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-4">3</div>
+            <h3 class="text-lg font-bold text-slate-900">Auto-Connect Over LAN</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Clients appear automatically in your sidebar with their hostname and LAN IP (e.g. <code class="text-xs bg-slate-200 px-1 rounded">192.168.254.200</code>). Check the box and control immediately.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 text-xs font-mono text-emerald-700 font-semibold">
+            Status: Live Stream Active
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download & Free Forever Guarantee Section -->
+  <section id="download" class="py-20 bg-slate-950 text-white relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <!-- 100% Free Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-6">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>100% Free &amp; No Expiry Guarantee</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+        Ready to Take Control of Your LAN?
+      </h2>
+      <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        Download the complete package containing both the <strong>Admin Console</strong> and <strong>Client Agent</strong>. No account registration or license key required.
+      </p>
+
+      <!-- Download Cards -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://www.mediafire.com/file/dl0l6nvrl63yhlo/ShopMonitorSetup.exe/file" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-4 rounded-xl shadow-xl shadow-blue-600/30 transition-all text-base">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <div class="text-left">
+            <div class="leading-tight">Download ShopMonitorSetup.exe</div>
+            <div class="text-[11px] font-normal text-blue-100">Windows 7/8/10/11 • Admin Console &amp; Client Installer • Freeware</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/starsoftph" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold px-6 py-4 rounded-xl transition-all text-base">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>View on GitHub / Starsoft Tech</span>
+        </a>
+      </div>
+
+      <p class="mt-6 text-xs text-slate-400">
+        Tip for shop owners: Add <code class="text-slate-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">ShopMonitorClient.exe</code> to your Windows Defender exclusion list if flagged as a remote administration tool.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-900 text-slate-400 py-10 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">Shop Monitor</span>
+        <span>•</span>
+        <span class="inline-flex items-center gap-1">
+          Developed by <strong class="text-blue-400">Starsoft Tech</strong>
+          <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+        </span>
+      </div>
+      <div class="text-xs text-slate-500">
+        Freeware for Internet Cafes, Pisonets &amp; Educational Labs • <a href="https://starsoftph.github.io" class="hover:text-slate-300 underline">starsoftph.github.io</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JS for Interactive Admin Console Simulator -->
+  <script>
+// ... existing code ... -->
+      shell.textContent = outputs;
+      logSimAction(`Executed command as ${context} on ${targets.length} PC(s).`);
+    }
+
+    // Initialize simulator on load
+    renderAll();
+  </script>
+</body>
+</html>
